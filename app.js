@@ -42,6 +42,9 @@
       const href = this.getAttribute('href');
       if (href && href !== '#') {
         e.preventDefault();
+        if (href !== '#certificates' && typeof collapseCertificatesOnNavigation === 'function') {
+          collapseCertificatesOnNavigation();
+        }
         scrollToSection(href);
         closeMobileMenu();
       }
@@ -441,7 +444,231 @@
   }
 
   // ═══════════════════════════════════════════
-  // 11. CSS SPIN ANIMATION
+  // 11. CERTIFICATIONS: VIEW LINK & SHOW MORE / LESS
+  // ═══════════════════════════════════════════
+  const INITIAL_VISIBLE_CERTS = 8;
+  let isCertsExpanded = false;
+  let collapseCertificatesOnNavigation = null;
+
+  function initCertificates() {
+    const certSection = document.getElementById('certificates');
+    const certGrid = document.getElementById('certificationsGrid');
+    const certActions = document.getElementById('certActions');
+    const certToggleBtn = document.getElementById('certToggleBtn');
+
+    if (!certSection || !certGrid) return;
+
+    // Prevent page jump when a certificate link still uses placeholder "#"
+    certGrid.addEventListener('click', function (e) {
+      const link = e.target.closest('.cert-card__link');
+      if (!link) return;
+      const href = (link.getAttribute('href') || '').trim();
+      if (!href || href === '#') {
+        e.preventDefault();
+      }
+    });
+
+    if (!certActions || !certToggleBtn) return;
+
+    const toggleLabel = certToggleBtn.querySelector('.cert-toggle-btn__text');
+    const contactSection = document.getElementById('contact');
+
+    function getCertCards() {
+      return Array.from(certGrid.querySelectorAll('.cert-card'));
+    }
+
+    function getNavHeight() {
+      return nav ? nav.offsetHeight : 72;
+    }
+
+    function updateToggleButton(expanded) {
+      certToggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      if (toggleLabel) {
+        toggleLabel.textContent = expanded ? 'Show Less' : 'Show More';
+      }
+    }
+
+    function hideExtraCards(cards) {
+      cards.forEach((card, index) => {
+        if (index >= INITIAL_VISIBLE_CERTS) {
+          card.classList.add('cert-card--hidden');
+          card.classList.remove('cert-card--entering');
+          card.style.animationDelay = '';
+        } else {
+          card.classList.remove('cert-card--hidden');
+        }
+      });
+    }
+
+    function expandCertificates() {
+      const cards = getCertCards();
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      cards.forEach((card, index) => {
+        if (index >= INITIAL_VISIBLE_CERTS) {
+          card.classList.remove('cert-card--hidden');
+          if (!prefersReduced) {
+            const delay = Math.min((index - INITIAL_VISIBLE_CERTS) * 50, 300);
+            card.style.animationDelay = delay + 'ms';
+            card.classList.add('cert-card--entering');
+          }
+        }
+      });
+
+      isCertsExpanded = true;
+      updateToggleButton(true);
+    }
+
+    function collapseCertificates(options) {
+      const opts = options || {};
+      const cards = getCertCards();
+      if (cards.length <= INITIAL_VISIBLE_CERTS) return;
+
+      const navHeight = getNavHeight();
+      const heightBefore = certSection.offsetHeight;
+      const rectBefore = certSection.getBoundingClientRect();
+      const scrollYBefore = window.scrollY;
+
+      hideExtraCards(cards);
+      isCertsExpanded = false;
+      updateToggleButton(false);
+
+      // Keep the user's current view steady if they scrolled past the bottom of certificates
+      if (opts.preserveScroll && rectBefore.top < 0) {
+        const heightDiff = heightBefore - certSection.offsetHeight;
+        const alreadyClamped = Math.max(0, scrollYBefore - window.scrollY);
+        const remainingAdjustment = heightDiff - alreadyClamped;
+        if (remainingAdjustment > 0) {
+          const root = document.documentElement;
+          const prevBehavior = root.style.scrollBehavior;
+          root.style.scrollBehavior = 'auto';
+          window.scrollBy(0, -remainingAdjustment);
+          root.style.scrollBehavior = prevBehavior;
+        }
+        return;
+      }
+
+      // Smoothly return to the certifications section when clicking Show Less
+      if (opts.scrollToSectionTop) {
+        const rectAfter = certSection.getBoundingClientRect();
+        if (rectAfter.top < navHeight - 10 || rectAfter.top > window.innerHeight * 0.6) {
+          const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          certSection.scrollIntoView({
+            behavior: prefersReduced ? 'auto' : 'smooth',
+            block: 'start'
+          });
+        }
+      }
+    }
+
+    collapseCertificatesOnNavigation = function () {
+      if (isCertsExpanded) {
+        collapseCertificates({ preserveScroll: false, scrollToSectionTop: false });
+      }
+    };
+
+    const initialCards = getCertCards();
+    if (initialCards.length <= INITIAL_VISIBLE_CERTS) {
+      certActions.hidden = true;
+      return;
+    }
+
+    // More than 8 cards: start collapsed and show the toggle button
+    hideExtraCards(initialCards);
+    certActions.hidden = false;
+    updateToggleButton(false);
+
+    certToggleBtn.addEventListener('click', function () {
+      if (isCertsExpanded) {
+        collapseCertificates({ scrollToSectionTop: true });
+      } else {
+        expandCertificates();
+      }
+    });
+
+    // Auto-collapse when the user scrolls completely away from the certifications section
+    window.addEventListener('scroll', function () {
+      if (!isCertsExpanded) return;
+
+      const rect = certSection.getBoundingClientRect();
+      const navHeight = getNavHeight();
+
+      const scrolledAbove = rect.top >= window.innerHeight;
+      const scrolledBelow = rect.bottom <= navHeight;
+      const inContactAtBottom = Boolean(
+        contactSection &&
+        (window.scrollY + 180 >= contactSection.offsetTop) &&
+        rect.bottom < window.innerHeight * 0.35
+      );
+
+      if (scrolledAbove || scrolledBelow || inContactAtBottom) {
+        collapseCertificates({ preserveScroll: true });
+      }
+    }, { passive: true });
+  }
+
+  // ═══════════════════════════════════════════
+  // 12. FALLING FLOWER & LEAF SHOWER
+  // ═══════════════════════════════════════════
+  function initFlowerShower() {
+    // Skip animation if user prefers reduced motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const container = document.createElement('div');
+    container.className = 'flower-shower';
+    container.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(container);
+
+    const blossomGradients = [
+      'linear-gradient(135deg, #FFE5EC, #FFC8DD)',
+      'linear-gradient(135deg, #FFC8DD, #FFAFCC)',
+      'linear-gradient(135deg, #E7C6FF, #CDB4DB)'
+    ];
+    const leafGradients = [
+      'linear-gradient(135deg, #D8F3DC, #B7E4C7)',
+      'linear-gradient(135deg, #BDE0FE, #A2D2FF)'
+    ];
+
+    const totalPetals = 28;
+    const laneWidth = 100 / totalPetals;
+
+    for (let i = 0; i < totalPetals; i++) {
+      const petal = document.createElement('span');
+      const isLeaf = i % 3 === 1;
+      const isFar = i % 2 === 1;
+
+      petal.className = 'flower-petal ' +
+        (isLeaf ? 'flower-petal--leaf' : 'flower-petal--blossom') +
+        (isFar ? ' flower-petal--far' : '');
+
+      // Place each petal in its own horizontal lane so left, center, and right stay balanced
+      const laneCenter = (i + 0.5) * laneWidth;
+      const jitter = (Math.random() - 0.5) * (laneWidth * 0.6);
+      const left = Math.max(1, Math.min(98, laneCenter + jitter));
+
+      const size = isFar ? (8 + Math.random() * 4) : (12 + Math.random() * 6);
+      const duration = isFar ? (20 + Math.random() * 8) : (14 + Math.random() * 7);
+      const delay = -(Math.random() * duration); // Already mid-air on page load
+      const swayAmount = 22 + Math.random() * 24;
+      const sway = (i % 2 === 0 ? swayAmount : -swayAmount).toFixed(0) + 'px';
+
+      const palette = isLeaf ? leafGradients : blossomGradients;
+      const background = palette[i % palette.length];
+
+      petal.style.width = size.toFixed(1) + 'px';
+      petal.style.height = (isLeaf ? size * 0.85 : size).toFixed(1) + 'px';
+      petal.style.left = left.toFixed(2) + '%';
+      petal.style.background = background;
+      petal.style.animationDuration = duration.toFixed(1) + 's';
+      petal.style.animationDelay = delay.toFixed(1) + 's';
+      petal.style.setProperty('--sway', sway);
+
+      container.appendChild(petal);
+    }
+  }
+
+  // ═══════════════════════════════════════════
+  // 13. CSS SPIN ANIMATION
   // ═══════════════════════════════════════════
   const spinStyle = document.createElement('style');
   spinStyle.textContent = '@keyframes spin { to { transform: rotate(360deg); } }';
@@ -454,6 +681,8 @@
     initScrollReveals();
     initCarousel();
     animateCounters();
+    initCertificates();
+    initFlowerShower();
     updateActiveNavLink();
 
     // If starting with a hash in URL, scroll to it

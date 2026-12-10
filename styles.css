@@ -1609,6 +1609,10 @@ ul, ol { list-style: none; }
   .hero__orb {
     animation: none;
   }
+
+  .flower-shower {
+    display: none;
+  }
 }
 
 /* ═══════════════════════════════════════════
@@ -2044,6 +2048,88 @@ ul, ol { list-style: none; }
   gap: var(--sp-1);
 }
 
+.cert-card__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-3);
+  border-top: 1px solid rgba(205, 180, 219, 0.2);
+}
+
+.cert-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-family: var(--font-display);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: #7c5e99;
+  transition: color var(--dur-fast) var(--ease-smooth);
+  max-width: 100%;
+}
+
+.cert-card__link:hover {
+  color: var(--ink);
+}
+
+.cert-card__link-icon {
+  flex-shrink: 0;
+  transition: transform var(--dur-normal) var(--ease-spring);
+}
+
+.cert-card__link:hover .cert-card__link-icon {
+  transform: translate(2px, -2px);
+}
+
+.cert-card--hidden {
+  display: none;
+}
+
+.cert-card--entering {
+  animation: certCardExpand var(--dur-normal) var(--ease-spring) both;
+}
+
+@keyframes certCardExpand {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.certifications__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--sp-8);
+}
+
+.certifications__actions[hidden] {
+  display: none;
+}
+
+.cert-toggle-btn__icon {
+  transition: transform var(--dur-normal) var(--ease-spring);
+}
+
+.cert-toggle-btn:hover .cert-toggle-btn__icon {
+  transform: translateY(2px);
+}
+
+.cert-toggle-btn[aria-expanded="true"] .cert-toggle-btn__icon {
+  transform: rotate(180deg);
+}
+
+.cert-toggle-btn[aria-expanded="true"]:hover .cert-toggle-btn__icon {
+  transform: rotate(180deg) translateY(2px);
+}
+
 /* YouTube Showcase Section */
 .youtube-showcase {
   display: grid;
@@ -2117,5 +2203,66 @@ ul, ol { list-style: none; }
   font-weight: 500;
   color: var(--ink);
   border: 1px solid rgba(205, 180, 219, 0.2);
+}
+
+/* Falling Flower Petals & Leaves (Symmetric Snow-like Shower) */
+.flower-shower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 500;
+}
+
+.flower-petal {
+  position: absolute;
+  top: -12vh;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: petalFall linear infinite;
+}
+
+.flower-petal--blossom {
+  border-radius: 80% 10% 80% 10%;
+  box-shadow: 0 2px 10px rgba(255, 175, 204, 0.3);
+}
+
+.flower-petal--leaf {
+  border-radius: 0 85% 0 85%;
+  box-shadow: 0 2px 8px rgba(162, 210, 255, 0.28);
+}
+
+.flower-petal--far {
+  filter: blur(0.8px);
+  --petal-opacity: 0.45;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, 0, 0) rotateZ(0deg) rotateX(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--petal-opacity, 0.72);
+  }
+  25% {
+    transform: translate3d(var(--sway, 35px), 28vh, 0) rotateZ(95deg) rotateX(25deg);
+  }
+  50% {
+    transform: translate3d(calc(var(--sway, 35px) * -0.6), 56vh, 0) rotateZ(190deg) rotateX(-20deg);
+  }
+  75% {
+    transform: translate3d(calc(var(--sway, 35px) * 0.7), 84vh, 0) rotateZ(280deg) rotateX(25deg);
+  }
+  90% {
+    opacity: var(--petal-opacity, 0.65);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway, 35px) * -0.3), 116vh, 0) rotateZ(360deg) rotateX(0deg);
+    opacity: 0;
+  }
 }
 
