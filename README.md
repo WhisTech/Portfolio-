@@ -1,34 +1,49 @@
 <!-- ═══════════════════════════════════════════════════════════════════════════
-     HERO HEADER · DARK EDITORIAL SVG BANNER
+     HERO HEADER · CUSTOM SVG TYPOGRAPHY & NAVIGATION DOCK
      ═══════════════════════════════════════════════════════════════════════════ -->
 
-<div align="center">
-  <img
-    src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1120,55:1E1B4B,100:0891B2&height=240&section=header&text=ADITYA%20RAMESH%20JADHAV&fontSize=40&fontColor=F8FAFC&fontAlignY=38&desc=Computer%20Science%20Engineering%20(Data%20Science)%20%E2%80%A2%20ML%2C%20AI%20%26%20Software%20Development&descSize=15&descColor=38BDF8&descAlignY=58&animation=fadeIn"
-    width="100%"
-    alt="Aditya Ramesh Jadhav — Computer Science Engineering (Data Science) | ML, AI & Software Development"
-  />
-</div>
+<a id="top"></a>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/PORTFOLIO-2026-0B1120?style=flat-square&logo=vercel&logoColor=38BDF8" alt="Portfolio 2026" />
+  <img src="https://img.shields.io/badge/B.E._CSE_(DATA_SCIENCE)-CGPA_7.97-0B1120?style=flat-square&logoColor=818CF8" alt="B.E. CSE Data Science" />
+  <img src="https://img.shields.io/badge/STATUS-OPEN_TO_OPPORTUNITIES-0B1120?style=flat-square&logoColor=34D399" alt="Open to Opportunities" />
+</p>
 
 <p align="center">
   <picture>
     <source
       media="(prefers-color-scheme: dark)"
-      srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=3200&pause=1100&color=38BDF8&center=true&vCenter=true&width=720&height=44&lines=Machine+Learning+%C2%B7+AI+Systems+%C2%B7+Software+Engineering;End-to-End+Deep+Learning%2C+RAG+%26+Full-Stack+Builds;B.E.+CSE+(Data+Science)+%C2%B7+Navi+Mumbai%2C+India"
+      srcset="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=700&size=38&duration=1&pause=999999&color=F8FAFC&center=true&vCenter=true&repeat=false&width=760&height=58&lines=ADITYA+RAMESH+JADHAV"
     />
     <source
       media="(prefers-color-scheme: light)"
-      srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=3200&pause=1100&color=0284C7&center=true&vCenter=true&width=720&height=44&lines=Machine+Learning+%C2%B7+AI+Systems+%C2%B7+Software+Engineering;End-to-End+Deep+Learning%2C+RAG+%26+Full-Stack+Builds;B.E.+CSE+(Data+Science)+%C2%B7+Navi+Mumbai%2C+India"
+      srcset="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=700&size=38&duration=1&pause=999999&color=0F172A&center=true&vCenter=true&repeat=false&width=760&height=58&lines=ADITYA+RAMESH+JADHAV"
     />
     <img
-      src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=3200&pause=1100&color=38BDF8&center=true&vCenter=true&width=720&height=44&lines=Machine+Learning+%C2%B7+AI+Systems+%C2%B7+Software+Engineering;End-to-End+Deep+Learning%2C+RAG+%26+Full-Stack+Builds;B.E.+CSE+(Data+Science)+%C2%B7+Navi+Mumbai%2C+India"
+      src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=700&size=38&duration=1&pause=999999&color=F8FAFC&center=true&vCenter=true&repeat=false&width=760&height=58&lines=ADITYA+RAMESH+JADHAV"
+      alt="Aditya Ramesh Jadhav"
+    />
+  </picture>
+  <br />
+  <picture>
+    <source
+      media="(prefers-color-scheme: dark)"
+      srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=19&duration=3200&pause=1100&color=38BDF8&center=true&vCenter=true&width=760&height=40&lines=Machine+Learning+%C2%B7+AI+Systems+%C2%B7+Software+Engineering;End-to-End+Deep+Learning%2C+RAG+%26+Full-Stack+Builds;Computer+Science+Engineering+(Data+Science)+%C2%B7+Navi+Mumbai"
+    />
+    <source
+      media="(prefers-color-scheme: light)"
+      srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=19&duration=3200&pause=1100&color=0284C7&center=true&vCenter=true&width=760&height=40&lines=Machine+Learning+%C2%B7+AI+Systems+%C2%B7+Software+Engineering;End-to-End+Deep+Learning%2C+RAG+%26+Full-Stack+Builds;Computer+Science+Engineering+(Data+Science)+%C2%B7+Navi+Mumbai"
+    />
+    <img
+      src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=19&duration=3200&pause=1100&color=38BDF8&center=true&vCenter=true&width=760&height=40&lines=Machine+Learning+%C2%B7+AI+Systems+%C2%B7+Software+Engineering;End-to-End+Deep+Learning%2C+RAG+%26+Full-Stack+Builds;Computer+Science+Engineering+(Data+Science)+%C2%B7+Navi+Mumbai"
       alt="Machine Learning, AI Systems, and Software Engineering"
     />
   </picture>
 </p>
 
 <p align="center">
-  <em>Engineering student working at the intersection of <strong>machine learning</strong>, <strong>applied AI</strong>, and <strong>production software</strong> — turning raw data, vision models, and multi-agent pipelines into systems people can actually use.</em>
+  <em>Computer Science Engineering (Data Science) student working at the intersection of <strong>machine learning</strong>, <strong>applied AI</strong>, and <strong>production software</strong> — turning raw data, vision models, and multi-agent pipelines into systems people can actually use.</em>
 </p>
 
 <p align="center">
@@ -43,10 +58,20 @@
   </a>
 </p>
 
+<!-- QUICK-JUMP NAVIGATION DOCK -->
+<p align="center">
+  <code>NAV //</code>&nbsp;
+  <a href="#featured-projects"><strong>Projects</strong></a> &nbsp;·&nbsp;
+  <a href="#tech-stack"><strong>Tech Stack</strong></a> &nbsp;·&nbsp;
+  <a href="#experience--achievements"><strong>Experience</strong></a> &nbsp;·&nbsp;
+  <a href="#github-analytics"><strong>Analytics</strong></a> &nbsp;·&nbsp;
+  <a href="#lets-build-something-meaningful"><strong>Connect</strong></a>
+</p>
+
 <br />
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
-     IDENTITY BENTO STRIP
+     IDENTITY BENTO & ENGINEERING TELEMETRY
      ═══════════════════════════════════════════════════════════════════════════ -->
 
 <table width="100%">
@@ -72,20 +97,40 @@
   </tr>
 </table>
 
-<br />
+<table width="100%">
+  <tr>
+    <td width="52%" valign="top">
+      <p><code>ENGINEERING DNA // PRINCIPLES</code></p>
+      <p><strong>01 · Data → Signal</strong><br />
+      <sub>Clean preprocessing, leakage-free validation splits, and interpretable evaluation metrics before chasing model complexity.</sub></p>
+      <p><strong>02 · Applied AI &amp; Multi-Agent Workflows</strong><br />
+      <sub>Combining deterministic pipelines (DBSCAN, VOSK, SQL) with LLM orchestration (Gemini, Groq, RAG) where each shines.</sub></p>
+      <p><strong>03 · End-to-End Shipping</strong><br />
+      <sub>From training notebooks to React/Node/Docker web applications backed by CI/CD and relational or document databases.</sub></p>
+    </td>
+    <td width="48%" valign="top">
+      <p><code>TELEMETRY // focus.json</code></p>
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=rect&color=0:0B1120,50:38BDF8,100:0B1120&height=3" />
-    <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=rect&color=0:FFFFFF,50:0284C7,100:FFFFFF&height=3" />
-    <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0B1120,50:38BDF8,100:0B1120&height=3" width="100%" alt="" />
-  </picture>
-</div>
+```json
+{
+  "developer": "Aditya Ramesh Jadhav",
+  "handle": "@WhisTech",
+  "focus": ["ML Engineering", "Applied AI", "Full-Stack"],
+  "current_role": "AI Intern @ TEN",
+  "recent_capstone": "Search Ranking @ FlyRank AI",
+  "hackathon_highlight": "SIH 2026 Internal Top 10",
+  "credentials": 12
+}
+```
 
-<br />
+</td>
+  </tr>
+</table>
+
+---
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
-     SECTION 01 · FEATURED PROJECTS (BENTO GRID)
+     SECTION 01 · FEATURED PROJECTS (BENTO GRID + EXPANDABLE BLUEPRINTS)
      ═══════════════════════════════════════════════════════════════════════════ -->
 
 <div align="center">
@@ -114,6 +159,14 @@
         <img src="https://img.shields.io/badge/Pandas-0B1120?style=flat-square&logo=pandas&logoColor=818CF8" alt="Pandas" />
         <img src="https://img.shields.io/badge/NumPy-0B1120?style=flat-square&logo=numpy&logoColor=38BDF8" alt="NumPy" />
       </p>
+      <details>
+        <summary><strong>Architecture &amp; Evaluation Blueprint</strong></summary>
+        <p><sub>
+          • <strong>Backbone:</strong> Pretrained EfficientNetV2-S fine-tuned on 38 crop-disease classes (54,304 images).<br />
+          • <strong>Validation:</strong> 99.52% on PlantVillage split; stress-tested on out-of-distribution field photos.<br />
+          • <strong>Inference:</strong> Test-Time Augmentation (TTA) lifted real-world top-1 generalization to 59.6%.
+        </sub></p>
+      </details>
       <p>
         <a href="https://github.com/WhisTech/Plant-Disease-Detection"><strong>Repository →</strong></a>
         &nbsp;&nbsp;·&nbsp;&nbsp;
@@ -141,6 +194,14 @@
         <img src="https://img.shields.io/badge/PostgreSQL-0B1120?style=flat-square&logo=postgresql&logoColor=38BDF8" alt="PostgreSQL" />
         <img src="https://img.shields.io/badge/Groq_%26_Gemini-0B1120?style=flat-square&logo=googlegemini&logoColor=818CF8" alt="Groq and Gemini" />
       </p>
+      <details>
+        <summary><strong>Architecture &amp; Impact Blueprint</strong></summary>
+        <p><sub>
+          • <strong>Workflow:</strong> Role-mapped baseline assessment → skill-gap detection → iGOT Karmayogi path.<br />
+          • <strong>AI Engine:</strong> Groq + Google Gemini APIs for adaptive difficulty and PDF-grounded MCQ synthesis.<br />
+          • <strong>Data Layer:</strong> Supabase Auth + PostgreSQL competency tracking across pre/post evaluations.
+        </sub></p>
+      </details>
       <p>
         <a href="https://github.com/WhisTech/SIH-Smart-Education"><strong>Repository →</strong></a><br />
         <strong>Live Demo / Deployed Link: [ADD LINK HERE]</strong>
@@ -161,6 +222,14 @@
         <img src="https://img.shields.io/badge/pyttsx3-0B1120?style=flat-square&logoColor=F8FAFC" alt="pyttsx3" />
         <img src="https://img.shields.io/badge/JSON-0B1120?style=flat-square&logo=json&logoColor=F8FAFC" alt="JSON" />
       </p>
+      <details>
+        <summary><strong>Architecture &amp; Audio Pipeline</strong></summary>
+        <p><sub>
+          • <strong>Offline ASR/TTS:</strong> Zero-cloud VOSK acoustic decoding paired with low-latency pyttsx3 synthesis.<br />
+          • <strong>Audio UX:</strong> Voice activity detection, ambient noise reduction, and live speech barge-in.<br />
+          • <strong>Automation:</strong> Persistent JSON state + desktop controls for apps, reminders, volume, and OS commands.
+        </sub></p>
+      </details>
       <p>
         <a href="https://github.com/WhisTech/AJ-voice-assistant-Nova"><strong>Repository →</strong></a><br />
         <strong>Live Demo / Deployed Link: [ADD LINK HERE]</strong>
@@ -183,6 +252,14 @@
         <img src="https://img.shields.io/badge/MongoDB-0B1120?style=flat-square&logo=mongodb&logoColor=34D399" alt="MongoDB" />
         <img src="https://img.shields.io/badge/Docker-0B1120?style=flat-square&logo=docker&logoColor=38BDF8" alt="Docker" />
       </p>
+      <details>
+        <summary><strong>Architecture &amp; DevOps Blueprint</strong></summary>
+        <p><sub>
+          • <strong>Stack:</strong> React 19 + TypeScript UI over Express/Node.js REST APIs and MongoDB persistence.<br />
+          • <strong>Operations:</strong> Multi-payment POS billing, barcode generation, and OCR-based PDF stock ingestion.<br />
+          • <strong>Delivery:</strong> Containerized with Docker and automated via GitHub Actions CI/CD + Jira sprints.
+        </sub></p>
+      </details>
       <p>
         <a href="https://github.com/WhisTech/asdd-project"><strong>Repository →</strong></a><br />
         <strong>Live Demo / Deployed Link: [ADD LINK HERE]</strong>
@@ -202,6 +279,14 @@
         <img src="https://img.shields.io/badge/RocketRide_DAG-0B1120?style=flat-square&logoColor=34D399" alt="RocketRide DAG" />
         <img src="https://img.shields.io/badge/Geospatial_Maps-0B1120?style=flat-square&logoColor=38BDF8" alt="Geospatial Maps" />
       </p>
+      <details>
+        <summary><strong>Multi-Agent Pipeline Blueprint</strong></summary>
+        <p><sub>
+          • <strong>Orchestration:</strong> RocketRide DAG routing complaints through clustering, semantics, and scoring.<br />
+          • <strong>Spatial Intelligence:</strong> DBSCAN geospatial clustering + interactive Mumbai civic risk heatmaps.<br />
+          • <strong>Decision Support:</strong> 6–12h risk forecasting and municipal action plans with human approval gates.
+        </sub></p>
+      </details>
       <p>
         <a href="https://github.com/WhisTech/Civic_Pulse"><strong>Repository →</strong></a><br />
         <strong>Live Demo / Deployed Link: [ADD LINK HERE]</strong>
@@ -210,17 +295,7 @@
   </tr>
 </table>
 
-<br />
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=rect&color=0:0B1120,50:38BDF8,100:0B1120&height=3" />
-    <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=rect&color=0:FFFFFF,50:0284C7,100:FFFFFF&height=3" />
-    <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0B1120,50:38BDF8,100:0B1120&height=3" width="100%" alt="" />
-  </picture>
-</div>
-
-<br />
+---
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
      SECTION 02 · TECH STACK
@@ -232,23 +307,9 @@
   <p><sub>Technologies grounded in shipped projects, ML pipelines, and internship engineering work.</sub></p>
 </div>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python,js,ts,html,css,pytorch,sklearn,tensorflow,opencv,react,nodejs,express&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=python,js,ts,html,css,pytorch,sklearn,tensorflow,opencv,react,nodejs,express&theme=light" />
-    <img src="https://skillicons.dev/icons?i=python,js,ts,html,css,pytorch,sklearn,tensorflow,opencv,react,nodejs,express&theme=dark" alt="Languages, ML and Web Frameworks" />
-  </picture>
-  <br /><br />
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=flask,tailwind,postgres,mongodb,supabase,git,github,githubactions,docker,aws,vscode,figma&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=flask,tailwind,postgres,mongodb,supabase,git,github,githubactions,docker,aws,vscode,figma&theme=light" />
-    <img src="https://skillicons.dev/icons?i=flask,tailwind,postgres,mongodb,supabase,git,github,githubactions,docker,aws,vscode,figma&theme=dark" alt="Backend, Databases and Engineering Tools" />
-  </picture>
-</p>
-
 <table width="100%">
   <tr>
-    <td width="28%" valign="middle"><strong>Programming Languages</strong></td>
+    <td width="28%" valign="middle"><code>01 // LANGUAGES</code><br /><strong>Programming Languages</strong></td>
     <td width="72%" valign="middle">
       <img src="https://img.shields.io/badge/Python-0B1120?style=flat-square&logo=python&logoColor=38BDF8" alt="Python" />
       <img src="https://img.shields.io/badge/JavaScript-0B1120?style=flat-square&logo=javascript&logoColor=F7DF1E" alt="JavaScript" />
@@ -259,7 +320,7 @@
     </td>
   </tr>
   <tr>
-    <td width="28%" valign="middle"><strong>AI / Machine Learning</strong></td>
+    <td width="28%" valign="middle"><code>02 // INTELLIGENCE</code><br /><strong>AI / Machine Learning</strong></td>
     <td width="72%" valign="middle">
       <img src="https://img.shields.io/badge/PyTorch-0B1120?style=flat-square&logo=pytorch&logoColor=EE4C2C" alt="PyTorch" />
       <img src="https://img.shields.io/badge/Scikit--learn-0B1120?style=flat-square&logo=scikitlearn&logoColor=F7931E" alt="Scikit-learn" />
@@ -275,7 +336,7 @@
     </td>
   </tr>
   <tr>
-    <td width="28%" valign="middle"><strong>Frameworks &amp; Libraries</strong></td>
+    <td width="28%" valign="middle"><code>03 // APPLICATION</code><br /><strong>Frameworks &amp; Libraries</strong></td>
     <td width="72%" valign="middle">
       <img src="https://img.shields.io/badge/React-0B1120?style=flat-square&logo=react&logoColor=38BDF8" alt="React" />
       <img src="https://img.shields.io/badge/Node.js-0B1120?style=flat-square&logo=nodedotjs&logoColor=34D399" alt="Node.js" />
@@ -287,7 +348,7 @@
     </td>
   </tr>
   <tr>
-    <td width="28%" valign="middle"><strong>Databases &amp; Backend</strong></td>
+    <td width="28%" valign="middle"><code>04 // DATA LAYER</code><br /><strong>Databases &amp; Backend</strong></td>
     <td width="72%" valign="middle">
       <img src="https://img.shields.io/badge/PostgreSQL-0B1120?style=flat-square&logo=postgresql&logoColor=38BDF8" alt="PostgreSQL" />
       <img src="https://img.shields.io/badge/MongoDB-0B1120?style=flat-square&logo=mongodb&logoColor=34D399" alt="MongoDB" />
@@ -297,7 +358,7 @@
     </td>
   </tr>
   <tr>
-    <td width="28%" valign="middle"><strong>Tools &amp; Platforms</strong></td>
+    <td width="28%" valign="middle"><code>05 // INFRA &amp; BI</code><br /><strong>Tools &amp; Platforms</strong></td>
     <td width="72%" valign="middle">
       <img src="https://img.shields.io/badge/Git-0B1120?style=flat-square&logo=git&logoColor=F05032" alt="Git" />
       <img src="https://img.shields.io/badge/GitHub-0B1120?style=flat-square&logo=github&logoColor=F8FAFC" alt="GitHub" />
@@ -314,17 +375,7 @@
   </tr>
 </table>
 
-<br />
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=rect&color=0:0B1120,50:38BDF8,100:0B1120&height=3" />
-    <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=rect&color=0:FFFFFF,50:0284C7,100:FFFFFF&height=3" />
-    <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0B1120,50:38BDF8,100:0B1120&height=3" width="100%" alt="" />
-  </picture>
-</div>
-
-<br />
+---
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
      SECTION 03 · EXPERIENCE & ACHIEVEMENTS
@@ -373,26 +424,16 @@
   </tr>
 </table>
 
-<br />
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=rect&color=0:0B1120,50:38BDF8,100:0B1120&height=3" />
-    <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=rect&color=0:FFFFFF,50:0284C7,100:FFFFFF&height=3" />
-    <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0B1120,50:38BDF8,100:0B1120&height=3" width="100%" alt="" />
-  </picture>
-</div>
-
-<br />
+---
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
-     SECTION 04 · GITHUB ANALYTICS
+     SECTION 04 · GITHUB ANALYTICS & CONTRIBUTION HEATMAP
      ═══════════════════════════════════════════════════════════════════════════ -->
 
 <div align="center">
   <p><code>SECTION 04 // ENGINEERING TELEMETRY</code></p>
   <h2>GitHub Analytics</h2>
-  <p><sub>Live contribution activity, coding streaks, and language distribution for <a href="https://github.com/WhisTech">@WhisTech</a>.</sub></p>
+  <p><sub>Live contribution activity, coding streaks, commit heatmap, and language distribution for <a href="https://github.com/WhisTech">@WhisTech</a>.</sub></p>
 </div>
 
 <p align="center">
@@ -438,20 +479,19 @@
   </tr>
 </table>
 
-<br />
-
-<div align="center">
+<p align="center">
+  <sub><code>365-DAY CONTRIBUTION HEATMAP</code></sub><br /><br />
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=rect&color=0:0B1120,50:38BDF8,100:0B1120&height=3" />
-    <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=rect&color=0:FFFFFF,50:0284C7,100:FFFFFF&height=3" />
-    <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0B1120,50:38BDF8,100:0B1120&height=3" width="100%" alt="" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://ghchart.rshah.org/38BDF8/WhisTech" />
+    <source media="(prefers-color-scheme: light)" srcset="https://ghchart.rshah.org/0284C7/WhisTech" />
+    <img src="https://ghchart.rshah.org/38BDF8/WhisTech" width="96%" alt="WhisTech 365-Day GitHub Contribution Heatmap" />
   </picture>
-</div>
+</p>
 
-<br />
+---
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
-     SECTION 05 · CONTACT & FOOTER
+     SECTION 05 · CONTACT & CUSTOM SVG FOOTER
      ═══════════════════════════════════════════════════════════════════════════ -->
 
 <div align="center">
@@ -477,12 +517,38 @@
   </tr>
 </table>
 
+<p align="center">
+  <sub><code>QUICK COLLABORATION INTENTS</code></sub><br />
+  <a href="mailto:aditjadhav27@gmail.com?subject=ML%20%2F%20AI%20Engineering%20Opportunity">
+    <img src="https://img.shields.io/badge/INTERNSHIP_%2F_ROLE-0B1120?style=flat-square&logo=gmail&logoColor=38BDF8" alt="Internship or Role Inquiry" />
+  </a>
+  <a href="mailto:aditjadhav27@gmail.com?subject=AI%20%2F%20ML%20Project%20Collaboration">
+    <img src="https://img.shields.io/badge/ML_%2F_AI_COLLABORATION-0B1120?style=flat-square&logoColor=818CF8" alt="ML or AI Project Collaboration" />
+  </a>
+  <a href="mailto:aditjadhav27@gmail.com?subject=Hackathon%20Team-Up">
+    <img src="https://img.shields.io/badge/HACKATHON_TEAM--UP-0B1120?style=flat-square&logoColor=34D399" alt="Hackathon Team-Up" />
+  </a>
+</p>
+
 <br />
 
-<div align="center">
-  <img
-    src="https://capsule-render.vercel.app/api?type=waving&color=0:0891B2,45:1E1B4B,100:0B1120&height=130&section=footer&text=Built%20with%20Data%2C%20Code%20%26%20Curiosity&fontSize=16&fontColor=94A3B8&fontAlignY=68"
-    width="100%"
-    alt="Aditya Ramesh Jadhav — Portfolio Footer"
-  />
-</div>
+<p align="center">
+  <picture>
+    <source
+      media="(prefers-color-scheme: dark)"
+      srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=3000&pause=1400&color=94A3B8&center=true&vCenter=true&width=760&height=36&lines=%24+built_with+%22data%2C+code+%26+curiosity%22+%E2%80%94+WhisTech+%C2%A9+2026;Thanks+for+visiting+%C2%B7+Let's+build+intelligent+systems+together"
+    />
+    <source
+      media="(prefers-color-scheme: light)"
+      srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=3000&pause=1400&color=475569&center=true&vCenter=true&width=760&height=36&lines=%24+built_with+%22data%2C+code+%26+curiosity%22+%E2%80%94+WhisTech+%C2%A9+2026;Thanks+for+visiting+%C2%B7+Let's+build+intelligent+systems+together"
+    />
+    <img
+      src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=3000&pause=1400&color=94A3B8&center=true&vCenter=true&width=760&height=36&lines=%24+built_with+%22data%2C+code+%26+curiosity%22+%E2%80%94+WhisTech+%C2%A9+2026;Thanks+for+visiting+%C2%B7+Let's+build+intelligent+systems+together"
+      alt="Built with Data, Code & Curiosity — WhisTech"
+    />
+  </picture>
+  <br />
+  <a href="#top">
+    <img src="https://img.shields.io/badge/%E2%86%91_BACK_TO_TOP-0B1120?style=flat-square&logoColor=38BDF8" alt="Back to Top" />
+  </a>
+</p>
