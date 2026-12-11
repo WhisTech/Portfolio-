@@ -170,7 +170,6 @@
       <p>
         <a href="https://github.com/WhisTech/Plant-Disease-Detection"><strong>Repository →</strong></a>
         &nbsp;&nbsp;·&nbsp;&nbsp;
-        <strong>Live Demo / Deployed Link: [ADD LINK HERE]</strong>
       </p>
     </td>
   </tr>
@@ -204,7 +203,6 @@
       </details>
       <p>
         <a href="https://github.com/WhisTech/SIH-Smart-Education"><strong>Repository →</strong></a><br />
-        <strong>Live Demo / Deployed Link: [ADD LINK HERE]</strong>
       </p>
     </td>
     <td width="50%" valign="top">
@@ -232,7 +230,6 @@
       </details>
       <p>
         <a href="https://github.com/WhisTech/AJ-voice-assistant-Nova"><strong>Repository →</strong></a><br />
-        <strong>Live Demo / Deployed Link: [ADD LINK HERE]</strong>
       </p>
     </td>
   </tr>
@@ -262,7 +259,6 @@
       </details>
       <p>
         <a href="https://github.com/WhisTech/asdd-project"><strong>Repository →</strong></a><br />
-        <strong>Live Demo / Deployed Link: [ADD LINK HERE]</strong>
       </p>
     </td>
     <td width="50%" valign="top">
@@ -289,7 +285,6 @@
       </details>
       <p>
         <a href="https://github.com/WhisTech/Civic_Pulse"><strong>Repository →</strong></a><br />
-        <strong>Live Demo / Deployed Link: [ADD LINK HERE]</strong>
       </p>
     </td>
   </tr>
