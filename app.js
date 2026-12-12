@@ -304,6 +304,12 @@
         return;
       }
 
+      // Ignore automated bot submissions if the hidden honeypot field is filled
+      const honeyInput = contactForm.querySelector('input[name="_honey"]');
+      if (honeyInput && honeyInput.value.trim() !== '') {
+        return;
+      }
+
       // Show loading spinner
       submitBtn.innerHTML = `
         <span style="display:inline-flex;align-items:center;gap:8px;">
@@ -326,28 +332,36 @@
       }
 
       try {
-        const response = await fetch("https://formsubmit.co/ajax/aditjadhav27@gmail.com", {
-          method: "POST",
+        // Build the FormSubmit AJAX URL from the form action so HTML and JS stay in sync
+        const formAction = contactForm.getAttribute('action') || 'https://formsubmit.co/aditjadhav27@gmail.com';
+        const ajaxEndpoint = formAction.includes('/ajax/')
+          ? formAction
+          : formAction.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/');
+
+        // Send FormData (includes _captcha="false", _template, _honey) without forcing Content-Type
+        const formData = new FormData(contactForm);
+        formData.set('_subject', data.subject);
+        formData.set('_url', window.location.href);
+
+        const response = await fetch(ajaxEndpoint, {
+          method: 'POST',
           headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
+            'Accept': 'application/json'
           },
-          body: JSON.stringify({
-            name: data.name,
-            email: data.email,
-            _subject: data.subject,
-            message: data.message,
-            _template: "table"
-          })
+          body: formData
         });
 
         const result = await response.json();
+        const isSuccess = response.ok && (result.success === 'true' || result.success === true);
 
-        if (response.ok || result.success === "true" || result.success === true) {
-          showStatus(`✓ Thank you ${data.name}! Your message has been sent to aditjadhav27@gmail.com. Aditya will get back to you shortly.`, 'success');
+        if (isSuccess) {
+          const safeName = data.name.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+          showStatus(`✓ Thank you ${safeName}! Your message has been sent to aditjadhav27@gmail.com. Aditya will get back to you shortly.`, 'success');
           contactForm.reset();
+        } else if (result && typeof result.message === 'string' && /activat/i.test(result.message)) {
+          showStatus(`Please activate FormSubmit for this site: check <strong>aditjadhav27@gmail.com</strong> (including Spam) for the activation link, then submit again.`, 'error');
         } else {
-          throw new Error(result.message || 'Submission failed');
+          throw new Error((result && result.message) || 'Submission failed');
         }
       } catch (err) {
         console.warn('Network sending fallback:', err);
