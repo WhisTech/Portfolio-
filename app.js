@@ -356,6 +356,7 @@
             'Content-Type': 'application/json',
             'Accept': 'application/json'
           },
+          cache: 'no-store',
           credentials: 'omit',
           body: JSON.stringify({
             name: data.name,
@@ -374,16 +375,19 @@
         let result = null;
         try {
           result = rawText ? JSON.parse(rawText) : null;
-        } catch {
+        } catch (parseErr) {
           throw new Error(`FormSubmit returned an unexpected response (HTTP ${response.status}).`);
         }
+
+        const serverMessage = result && typeof result.message === 'string' ? result.message.trim() : '';
 
         // Do not treat HTTP 200 alone as success; require explicit FormSubmit success confirmation
         const isConfirmedSuccess = Boolean(
           response.ok &&
           result &&
           typeof result === 'object' &&
-          (result.success === 'true' || result.success === true)
+          (result.success === 'true' || result.success === true) &&
+          !/activat|open this page through a web server/i.test(serverMessage)
         );
 
         if (isConfirmedSuccess) {
