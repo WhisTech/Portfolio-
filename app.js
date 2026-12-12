@@ -304,9 +304,8 @@
         return;
       }
 
-      // Ignore automated bot submissions if the hidden honeypot field is filled
-      const honeyInput = contactForm.querySelector('input[name="_honey"]');
-      if (honeyInput && honeyInput.value.trim() !== '') {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+        showStatus('Please enter a valid email address (for example, name@example.com).', 'error');
         return;
       }
 
@@ -331,6 +330,9 @@
         return;
       }
 
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timeoutId = controller ? setTimeout(() => controller.abort(), 15000) : null;
+
       try {
         // Build the FormSubmit AJAX URL from the form action so HTML and JS stay in sync
         const formAction = contactForm.getAttribute('action') || 'https://formsubmit.co/aditjadhav27@gmail.com';
@@ -338,20 +340,35 @@
           ? formAction
           : formAction.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/');
 
-        // Send FormData (includes _captcha="false", _template, _honey) without forcing Content-Type
-        const formData = new FormData(contactForm);
-        formData.set('_subject', data.subject);
-        formData.set('_url', window.location.href);
+        // Build FormData from trimmed values so autofill/extra spaces never trigger honeypot or email rejections
+        const formData = new FormData();
+        formData.append('name', data.name);
+        formData.append('email', data.email);
+        formData.append('_replyto', data.email);
+        formData.append('_subject', data.subject);
+        formData.append('message', data.message);
+        formData.append('_template', 'table');
+        formData.append('_captcha', 'false');
+        formData.append('_url', window.location.href);
 
         const response = await fetch(ajaxEndpoint, {
           method: 'POST',
           headers: {
             'Accept': 'application/json'
           },
-          body: formData
+          credentials: 'omit',
+          body: formData,
+          signal: controller ? controller.signal : undefined
         });
 
-        const result = await response.json();
+        const rawText = await response.text();
+        let result = {};
+        try {
+          result = rawText ? JSON.parse(rawText) : {};
+        } catch {
+          throw new Error('Unexpected response from FormSubmit');
+        }
+
         const isSuccess = response.ok && (result.success === 'true' || result.success === true);
 
         if (isSuccess) {
@@ -364,10 +381,15 @@
           throw new Error((result && result.message) || 'Submission failed');
         }
       } catch (err) {
-        console.warn('Network sending fallback:', err);
-        openGmailComposer(data);
-        showStatus(`✓ Prepared email to <strong>aditjadhav27@gmail.com</strong>! Opening in Gmail...`, 'success');
+        console.warn('FormSubmit request failed:', err);
+        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=aditjadhav27@gmail.com&su=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(`Hi Aditya,\n\n${data.message}\n\n---\nBest regards,\n${data.name}\nEmail: ${data.email}`)}`;
+        const mailtoUrl = `mailto:aditjadhav27@gmail.com?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(`Hi Aditya,\n\n${data.message}\n\n---\nBest regards,\n${data.name}\nEmail: ${data.email}`)}`;
+        showStatus(
+          `Could not send automatically right now (a browser blocker or network issue may have stopped it). Please send via <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600;">Gmail</a> or your <a href="${mailtoUrl}" style="text-decoration:underline;font-weight:600;">Email App</a>.`,
+          'error'
+        );
       } finally {
+        if (timeoutId) clearTimeout(timeoutId);
         submitBtn.innerHTML = originalHtml;
         submitBtn.disabled = false;
       }

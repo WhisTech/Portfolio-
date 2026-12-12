@@ -1122,8 +1122,8 @@
           <div class="contact__grid">
             <form class="contact__form reveal reveal--left" id="contactForm"
               action="https://formsubmit.co/aditjadhav27@gmail.com" method="POST">
-              <!-- Honeypot anti-spam -->
-              <input type="text" name="_honey" style="display:none">
+              <!-- Honeypot anti-spam (hardened against browser autofill) -->
+              <input type="text" name="_honey" value="" tabindex="-1" autocomplete="new-password" aria-hidden="true" readonly style="display:none">
               <!-- Disable captcha for smooth UX -->
               <input type="hidden" name="_captcha" value="false">
               <!-- Email subject -->
