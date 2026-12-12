@@ -333,59 +333,86 @@
       const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
       const timeoutId = controller ? setTimeout(() => controller.abort(), 15000) : null;
 
+      const escapeHtml = (text) => String(text).replace(/[&<>"']/g, ch => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=aditjadhav27@gmail.com&su=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(`Hi Aditya,\n\n${data.message}\n\n---\nBest regards,\n${data.name}\nEmail: ${data.email}`)}`;
+      const mailtoUrl = `mailto:aditjadhav27@gmail.com?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(`Hi Aditya,\n\n${data.message}\n\n---\nBest regards,\n${data.name}\nEmail: ${data.email}`)}`;
+      const fallbackLinksHtml = `You can still send via <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600;">Gmail</a> or your <a href="${mailtoUrl}" style="text-decoration:underline;font-weight:600;">Email App</a>.`;
+
       try {
         // Build the FormSubmit AJAX URL from the form action so HTML and JS stay in sync
-        const formAction = contactForm.getAttribute('action') || 'https://formsubmit.co/aditjadhav27@gmail.com';
-        const ajaxEndpoint = formAction.includes('/ajax/')
-          ? formAction
-          : formAction.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/');
-
-        // Build FormData from trimmed values so autofill/extra spaces never trigger honeypot or email rejections
-        const formData = new FormData();
-        formData.append('name', data.name);
-        formData.append('email', data.email);
-        formData.append('_replyto', data.email);
-        formData.append('_subject', data.subject);
-        formData.append('message', data.message);
-        formData.append('_template', 'table');
-        formData.append('_captcha', 'false');
-        formData.append('_url', window.location.href);
+        const formAction = (contactForm.getAttribute('action') || 'https://formsubmit.co/aditjadhav27@gmail.com').trim();
+        const ajaxEndpoint = formAction.replace(/^https?:\/\/formsubmit\.co\/(?!ajax\/)/i, 'https://formsubmit.co/ajax/');
 
         const response = await fetch(ajaxEndpoint, {
           method: 'POST',
           headers: {
+            'Content-Type': 'application/json',
             'Accept': 'application/json'
           },
           credentials: 'omit',
-          body: formData,
+          body: JSON.stringify({
+            name: data.name,
+            email: data.email,
+            _replyto: data.email,
+            _subject: data.subject,
+            message: data.message,
+            _template: 'table',
+            _captcha: 'false',
+            _url: window.location.origin + window.location.pathname
+          }),
           signal: controller ? controller.signal : undefined
         });
 
         const rawText = await response.text();
-        let result = {};
+        let result = null;
         try {
-          result = rawText ? JSON.parse(rawText) : {};
+          result = rawText ? JSON.parse(rawText) : null;
         } catch {
-          throw new Error('Unexpected response from FormSubmit');
+          throw new Error(`FormSubmit returned an unexpected response (HTTP ${response.status}).`);
         }
 
-        const isSuccess = response.ok && (result.success === 'true' || result.success === true);
+        // Do not treat HTTP 200 alone as success; require explicit FormSubmit success confirmation
+        const isConfirmedSuccess = Boolean(
+          response.ok &&
+          result &&
+          typeof result === 'object' &&
+          (result.success === 'true' || result.success === true)
+        );
 
-        if (isSuccess) {
-          const safeName = data.name.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-          showStatus(`✓ Thank you ${safeName}! Your message has been sent to aditjadhav27@gmail.com. Aditya will get back to you shortly.`, 'success');
+        if (isConfirmedSuccess) {
+          showStatus(`✓ Thank you ${escapeHtml(data.name)}! Your message has been sent to aditjadhav27@gmail.com. Aditya will get back to you shortly.`, 'success');
           contactForm.reset();
-        } else if (result && typeof result.message === 'string' && /activat/i.test(result.message)) {
-          showStatus(`Please activate FormSubmit for this site: check <strong>aditjadhav27@gmail.com</strong> (including Spam) for the activation link, then submit again.`, 'error');
         } else {
-          throw new Error((result && result.message) || 'Submission failed');
+          const formSubmitError = result && typeof result.message === 'string' && result.message.trim()
+            ? result.message.trim()
+            : `Submission failed (HTTP ${response.status}).`;
+
+          if (/activat/i.test(formSubmitError)) {
+            showStatus(
+              `FormSubmit error: ${escapeHtml(formSubmitError)} Please check <strong>aditjadhav27@gmail.com</strong> (including Spam) for the activation link and submit again.`,
+              'error'
+            );
+          } else {
+            showStatus(
+              `FormSubmit error: ${escapeHtml(formSubmitError)} ${fallbackLinksHtml}`,
+              'error'
+            );
+          }
         }
       } catch (err) {
         console.warn('FormSubmit request failed:', err);
-        const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=aditjadhav27@gmail.com&su=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(`Hi Aditya,\n\n${data.message}\n\n---\nBest regards,\n${data.name}\nEmail: ${data.email}`)}`;
-        const mailtoUrl = `mailto:aditjadhav27@gmail.com?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(`Hi Aditya,\n\n${data.message}\n\n---\nBest regards,\n${data.name}\nEmail: ${data.email}`)}`;
+        const errorReason = err && err.name === 'AbortError'
+          ? 'Request timed out.'
+          : (err && err.message ? err.message : 'Network error or blocked request.');
         showStatus(
-          `Could not send automatically right now (a browser blocker or network issue may have stopped it). Please send via <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600;">Gmail</a> or your <a href="${mailtoUrl}" style="text-decoration:underline;font-weight:600;">Email App</a>.`,
+          `Could not send message (${escapeHtml(errorReason)}). ${fallbackLinksHtml}`,
           'error'
         );
       } finally {
